@@ -2,6 +2,7 @@
 # =====================================================
 # 飞书 + cc-connect + Claude Code 一键安装脚本
 # 适用于 Ubuntu 20.04+ / Debian 11+
+# 国内环境自动切换淘宝 npm 镜像
 # =====================================================
 set -euo pipefail
 
@@ -14,6 +15,20 @@ log()  { echo -e "${GREEN}[INFO]${NC} $*"; }
 warn() { echo -e "${YELLOW}[WARN]${NC} $*"; }
 err()  { echo -e "${RED}[ERROR]${NC} $*"; exit 1; }
 
+# ---------- 检测是否在国内 ----------
+IN_CHINA=false
+if curl -s --connect-timeout 3 https://www.baidu.com &>/dev/null; then
+    if ! curl -s --connect-timeout 3 https://registry.npmjs.org &>/dev/null; then
+        IN_CHINA=true
+    fi
+fi
+
+# ---------- 国内换 npm 淘宝镜像 ----------
+if $IN_CHINA; then
+    log "检测到国内环境，切换 npm 淘宝镜像..."
+    npm config set registry https://registry.npmmirror.com
+fi
+
 # ---------- 检查系统 ----------
 if [[ "$(uname -s)" != "Linux" ]]; then
     warn "此脚本仅支持 Linux，macOS 请手动安装"
@@ -23,8 +38,20 @@ fi
 log "检查 Node.js..."
 if ! command -v node &>/dev/null; then
     log "安装 Node.js 18.x..."
-    curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-    sudo apt install -y nodejs
+    if $IN_CHINA; then
+        # 国内用 nvm 装，避免 nodesource.com 连接慢
+        export NVM_DIR="$HOME/.nvm"
+        if [[ ! -d "$NVM_DIR" ]]; then
+            git clone --depth 1 https://gitee.com/mirrors/nvm.git "$NVM_DIR"
+            git -C "$NVM_DIR" remote set-url origin https://github.com/nvm-sh/nvm.git
+        fi
+        . "$NVM_DIR/nvm.sh"
+        nvm install 18
+        nvm use 18
+    else
+        curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+        sudo apt install -y nodejs
+    fi
 fi
 NODE_VERSION=$(node -v)
 log "Node.js 版本: $NODE_VERSION"

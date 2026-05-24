@@ -7,6 +7,8 @@
 **在飞书上用自然语言指挥 AI 写代码、处理数据、生成报告，所有操作在你的云服务器上执行，数据不出境。**
 
 > 一套低成本、高可控的 AI 编程助手部署方案。用 DeepSeek API 替代 Anthropic 官方 API，日均成本不到一杯咖啡。
+>
+> **中国本土化适配，全链路可直连**：飞书（字节）+ DeepSeek（深度求索）+ 阿里云/腾讯云，所有组件均在墙内，无需代理。npm 已配置淘宝镜像方案。
 
 [English](README_EN.md) | [安装指南](docs/setup-ccconnect.md) | [DeepSeek 接入](docs/setup-deepseek.md) | [进阶玩法](docs/advanced.md)
 
@@ -182,6 +184,28 @@ feishu-claude-code/
 ```
 
 ## 常见问题
+
+### 国内用户必读
+
+这套方案的所有环节都可在国内直连：
+
+| 组件 | 归属 | 国内访问 |
+|:--|:--|:--|
+| 飞书开放平台 | 字节跳动 | ✅ 直连 |
+| DeepSeek API | 深度求索（中国） | ✅ 直连，低延迟 |
+| 阿里云/腾讯云 ECS | 中国公司 | ✅ |
+| cc-connect (npm) | GitHub 开源 | ⚠️ 需淘宝镜像 |
+| Claude Code (npm) | Anthropic | ⚠️ 需淘宝镜像 |
+| settings.json 中的遥测 | anthropic.com | 已默认关闭 |
+
+**安装脚本已自动处理 npm 淘宝镜像**（`registry.npmmirror.com`）。手动安装的话：
+
+```bash
+npm config set registry https://registry.npmmirror.com
+npm install -g cc-connect @anthropic-ai/claude-code
+```
+
+### 其他问题
 
 | 问题 | 解决 |
 |:--|:--|

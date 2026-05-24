@@ -214,3 +214,126 @@ grep "turn complete" ~/.cc-connect/logs/cc-connect.log | \
   sed 's/turn_duration=//' | \
   awk '{sum+=$1; n++} END {print "Avg:", sum/n"s, Count:", n}'
 ```
+
+---
+
+## 8. 本地电脑跑 Claude + 手机飞书免梯子访问
+
+如果不想用第三方 API，也可以直接在本地电脑上跑 Claude Code 对接 Anthropic 官方 API。电脑开梯子，手机零配置——飞书国内直连，无需任何代理。
+
+### 架构
+
+```
+📱 手机飞书（无梯子，国内直连）
+    │
+    ▼
+飞书开放平台 Bot API
+    │
+    ▼  webhook 回调
+    │
+🌉 frp/ngrok 内网穿透隧道
+    │
+    ▼
+💻 本地电脑（开梯子）
+    ├── cc-connect  ← 接收飞书消息
+    ├── Claude Code  ← AI 引擎
+    └── Anthropic 官方 API  ← 通过梯子访问
+```
+
+### 为什么需要内网穿透
+
+飞书的 Bot 回调需要公网可达的 URL。本地电脑在 NAT 后面，飞书服务器无法直接访问。用 frp 或 ngrok 在本地电脑和云服务器之间打一条隧道，把飞书的回调请求转发到本地。
+
+### 方案 A：frp（推荐国内用户）
+
+frp 是国人开发的内网穿透工具，需要一个有公网 IP 的服务器做中转。
+
+**服务端（云服务器）**：
+
+```bash
+# 下载 frp
+wget https://github.com/fatedier/frp/releases/download/v0.61.0/frp_0.61.0_linux_amd64.tar.gz
+tar xzf frp_*.tar.gz
+cd frp_*
+
+# frps.toml
+cat > frps.toml << EOF
+bindPort = 7000
+EOF
+
+./frps -c frps.toml
+```
+
+**客户端（本地电脑）**：
+
+```toml
+# frpc.toml
+serverAddr = "你的云服务器IP"
+serverPort = 7000
+
+[[proxies]]
+name = "feishu-webhook"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8080
+remotePort = 8080
+```
+
+```bash
+./frpc -c frpc.toml
+```
+
+### 方案 B：ngrok（更简单，一条命令）
+
+```bash
+# 安装 ngrok 并注册免费账号
+# https://ngrok.com/
+
+ngrok http 8080
+# 会得到一个公网 URL 如 https://xxx.ngrok-free.app
+```
+
+### 配置 cc-connect
+
+无论用 frp 还是 ngrok，你最终会得到一个公网 URL。在飞书开放平台中，将该 URL 设为 Bot 的回调地址。cc-connect 监听本地端口，由隧道转发：
+
+```toml
+# ~/.cc-connect/config.toml
+[projects.agent]
+type = "claudecode"
+
+[projects.agent.options]
+# Claude Code 直接对接 Anthropic 官方
+work_dir = "/Users/yourname/work"
+mode = "auto"
+```
+
+```json
+// ~/.claude/settings.json — 使用 Anthropic 官方 API
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-ant-你的Anthropic-API-Key",
+    "ANTHROPIC_MODEL": "claude-sonnet-4-6"
+  }
+}
+```
+
+### 效果
+
+| 角色 | 需要梯子？ | 说明 |
+|:--|:--|:--|
+| 📱 手机飞书 | ❌ 不需要 | 飞书国内直连 |
+| 💻 本地电脑 | ✅ 需要 | Claude Code 通过梯子访问 Anthropic |
+| ☁️ 中转服务器 | ❌ 不需要 | 只做 frp 转发，不接触 API |
+
+### 与全云端方案的对比
+
+| 维度 | 云端 + DeepSeek | 本地方案 |
+|:--|:--|:--|
+| 手机免梯子 | ✅ | ✅ |
+| AI 后端 | DeepSeek | Anthropic 官方 |
+| 成本 | 极低 | 中高（官方 API 价格 + 中转服务器） |
+| 服务器需求 | 一台云服务器 | 本地电脑常开 + 中转服务器（frp） |
+| 稳定性 | 高 | 受本地网络和电脑开机状态影响 |
+| 适合人群 | 追求性价比 | 追求官方模型效果 |

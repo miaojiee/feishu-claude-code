@@ -4,13 +4,17 @@
 [![cc-connect](https://img.shields.io/badge/cc--connect-v1.3.2-green)](https://github.com/chenhg5/cc-connect)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-latest-orange)](https://docs.anthropic.com/en/docs/claude-code)
 
-**在飞书上用自然语言指挥 AI 写代码、处理数据、生成报告，所有操作在你的云服务器上执行，数据不出境。**
+**在飞书上用自然语言指挥 AI 写代码、处理数据、生成报告，所有操作在你的云服务器上执行。**
 
-> 一套低成本、高可控的 AI 编程助手部署方案。用 DeepSeek API 替代 Anthropic 官方 API，日均成本不到一杯咖啡。
->
-> **中国本土化适配，全链路可直连**：飞书（字节）+ DeepSeek（深度求索）+ 阿里云/腾讯云，所有组件均在墙内，无需代理。npm 已配置淘宝镜像方案。
+> **六大卖点：**
+> - 🇨🇳 **不用梯子** — 飞书 + DeepSeek + 国内云服务器，全链路墙内直连
+> - 💾 **对话可保存** — 记忆系统跨会话持久化，偏好、规范、上下文永不丢失
+> - 📱 **长文本便携** — 飞书即客户端，手机/电脑随时接入，长篇对话随身走
+> - 💰 **成本极低** — DeepSeek API 仅官方 1/10 价格，日均不到一杯咖啡
+> - ⏰ **24 小时在线** — 云服务器 + systemd 守护进程，永不休眠
+> - 👁️ **多模态可用** — 可读图、读 PDF、接入视觉小模型处理图文混合任务
 
-[English](README_EN.md) | [安装指南](docs/setup-ccconnect.md) | [DeepSeek 接入](docs/setup-deepseek.md) | [进阶玩法](docs/advanced.md)
+[English](README_EN.md) | [飞书配置](docs/setup-feishu.md) | [Claude Code](docs/setup-claudecode.md) | [DeepSeek](docs/setup-deepseek.md) | [进阶](docs/advanced.md)
 
 ---
 
@@ -103,6 +107,7 @@ cc-connect daemon status
 |:--|:--|
 | 飞书机器人创建与权限配置 | [docs/setup-feishu.md](docs/setup-feishu.md) |
 | cc-connect 安装与启动 | [docs/setup-ccconnect.md](docs/setup-ccconnect.md) |
+| Claude Code 安装与配置 | [docs/setup-claudecode.md](docs/setup-claudecode.md) |
 | DeepSeek API 接入（Anthropic 兼容端点） | [docs/setup-deepseek.md](docs/setup-deepseek.md) |
 | MCP 工具链扩展 | [docs/setup-mcp.md](docs/setup-mcp.md) |
 
@@ -157,7 +162,9 @@ feishu-claude-code/
 ├── .gitignore
 ├── docs/
 │   ├── setup-feishu.md             # 飞书配置详解
+│   ├── setup-feishu.md             # 飞书机器人配置
 │   ├── setup-ccconnect.md          # cc-connect 安装与配置
+│   ├── setup-claudecode.md         # Claude Code 安装与配置
 │   ├── setup-deepseek.md           # DeepSeek API 接入
 │   ├── setup-mcp.md                # MCP 工具链
 │   ├── examples.md                 # 最佳实践详解

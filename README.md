@@ -106,7 +106,7 @@ cc-connect daemon status
 | DeepSeek API 接入（Anthropic 兼容端点） | [docs/setup-deepseek.md](docs/setup-deepseek.md) |
 | MCP 工具链扩展 | [docs/setup-mcp.md](docs/setup-mcp.md) |
 
-## 实战案例
+## 最佳实践
 
 ### 案例 1：学术数据 ZIP 包标准化处理
 
@@ -174,7 +174,7 @@ feishu-claude-code/
 │   ├── setup-ccconnect.md          # cc-connect 安装与配置
 │   ├── setup-deepseek.md           # DeepSeek API 接入
 │   ├── setup-mcp.md                # MCP 工具链
-│   ├── examples.md                 # 实战案例详解
+│   ├── examples.md                 # 最佳实践详解
 │   └── advanced.md                 # 进阶玩法
 ├── config/
 │   ├── config.toml.example         # cc-connect 配置模板

@@ -1,0 +1,28 @@
+# =====================================================
+# cc-connect 配置文件
+# 复制到 ~/.cc-connect/config.toml 并修改
+# =====================================================
+
+language = "zh"
+
+[[projects]]
+name = "my-project"
+
+[projects.agent]
+type = "claudecode"
+
+[projects.agent.options]
+# Claude Code 的工作目录（所有文件操作在此目录下）
+work_dir = "/home/your-user"
+# 权限模式：auto = 自动确认，适合单人环境
+mode = "auto"
+
+[[projects.platforms]]
+type = "feishu"
+
+[projects.platforms.options]
+# 飞书开放平台 → 应用 → 凭证与基础信息
+app_id = "cli_xxxxxxxxxxxxxxxx"
+app_secret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# 群聊中是否 @所有人（true = 回复所有人，false = 仅回复发送者）
+group_reply_all = true

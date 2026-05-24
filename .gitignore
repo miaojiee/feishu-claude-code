@@ -1,0 +1,32 @@
+# Credentials (contains API keys)
+config.toml
+settings.json
+*.env
+.env.*
+
+# cc-connect runtime
+.cc-connect/
+*.sock
+
+# Claude Code runtime
+.claude/
+.claude.json
+
+# Node
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

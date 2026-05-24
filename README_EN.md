@@ -52,7 +52,7 @@ Claude Code CLI (AI coding agent)
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/feishu-claude-code.git
+git clone https://github.com/miaojiee/feishu-claude-code.git
 cd feishu-claude-code
 bash scripts/install.sh
 ```

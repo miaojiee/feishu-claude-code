@@ -62,7 +62,7 @@ Claude Code CLI（AI 编程代理）
 ### 一键安装
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/feishu-claude-code.git
+git clone https://github.com/miaojiee/feishu-claude-code.git
 cd feishu-claude-code
 bash scripts/install.sh
 ```
